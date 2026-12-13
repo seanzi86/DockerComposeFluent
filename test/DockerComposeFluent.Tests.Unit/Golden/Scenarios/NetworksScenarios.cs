@@ -24,7 +24,8 @@ namespace DockerComposeFluent.Tests.Unit.Golden.Scenarios
                         .WithIpv6Address("2001:3984:3989::10")
                         .WithLinkLocalIps("57.123.22.11")
                         .WithMacAddress("02:42:ac:11:00:02")
-                        .WithPriority(100)))
+                        .WithPriority(100)
+                        .WithUseServiceNameAlias(false)))
                 .WithNetwork("front", network => network
                     .WithAttachable(true)
                     .WithDriver("overlay")

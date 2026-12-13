@@ -24,6 +24,7 @@ namespace DockerComposeFluent.Tests.Unit.Golden.Scenarios
                         .WithBindOptions(options => options
                             .WithCreateHostPath(false)
                             .WithPropagation(BindPropagation.RShared)
+                            .WithRecursive(BindRecursive.Readonly)
                             .WithSelinux(SelinuxLabel.Shared)))
                     .WithVolume(mount => mount
                         .WithType(MountType.Volume)

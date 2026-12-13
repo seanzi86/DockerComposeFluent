@@ -20,6 +20,7 @@ namespace DockerComposeFluent.Tests.Unit.Builders
                 .WithLinkLocalIps("57.123.22.11")
                 .WithMacAddress("02:42:ac:11:00:02")
                 .WithPriority(100)
+                .WithUseServiceNameAlias(false)
                 .Build();
 
             Assert.Equal(new[] { "db" }, attachment.Aliases);
@@ -31,6 +32,7 @@ namespace DockerComposeFluent.Tests.Unit.Builders
             Assert.Equal(new[] { "57.123.22.11" }, attachment.LinkLocalIps);
             Assert.Equal("02:42:ac:11:00:02", attachment.MacAddress);
             Assert.Equal(100, attachment.Priority);
+            Assert.False(attachment.UseServiceNameAlias);
             Assert.False(attachment.IsEmpty);
         }
 

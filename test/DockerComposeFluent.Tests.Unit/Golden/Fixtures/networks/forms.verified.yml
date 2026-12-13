@@ -20,6 +20,7 @@ services:
           - "57.123.22.11"
         mac_address: "02:42:ac:11:00:02"
         priority: 100
+        use_service_name_alias: false
 networks:
   "front":
     attachable: true

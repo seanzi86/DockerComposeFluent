@@ -25,6 +25,15 @@ namespace DockerComposeFluent.Tests.Unit.Builders
         }
 
         [Fact]
+        public void WithUmask_SetsTheMask_AndRejectsNegativeValues()
+        {
+            Assert.Equal(Convert.ToInt32("027", 8), new ServiceBuilder().WithUmask(Convert.ToInt32("027", 8)).Build().Umask);
+            Assert.Equal(0, new ServiceBuilder().WithUmask(0).Build().Umask);
+            Assert.Null(new ServiceBuilder().Build().Umask);
+            Assert.Throws<ArgumentOutOfRangeException>(() => new ServiceBuilder().WithUmask(-1));
+        }
+
+        [Fact]
         public void BooleanAndIntegerSettings_AreSet()
         {
             ServiceDefinition service = new ServiceBuilder()

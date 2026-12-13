@@ -110,6 +110,7 @@ namespace DockerComposeFluent.Serialisation
             emitter.WriteOptionalStringSequence("security_opt", value.SecurityOpt);
             emitter.WriteOptionalScalar("shm_size", value.ShmSize);
             emitter.WriteOptionalStringSequence("tmpfs", value.Tmpfs);
+            emitter.WriteOptionalInteger("umask", value.Umask);
             emitter.WriteOptionalScalar("userns_mode", value.UsernsMode);
             emitter.WriteOptionalScalar("uts", value.Uts);
             emitter.WriteOptionalStringSequence("volumes_from", value.VolumesFrom);

@@ -33,6 +33,18 @@ namespace DockerComposeFluent.Builders
         }
 
         /// <summary>
+        /// Sets how the mounts nested under the source are bound.
+        /// </summary>
+        /// <remarks>Requires Compose 2.30.0 or later.</remarks>
+        /// <param name="recursive">The recursive mode.</param>
+        /// <returns>This builder.</returns>
+        public BindOptionsBuilder WithRecursive(BindRecursive recursive)
+        {
+            _options = _options with { Recursive = recursive };
+            return this;
+        }
+
+        /// <summary>
         /// Sets the SELinux re-labelling option.
         /// </summary>
         /// <remarks>Requires Compose 2.3.0 or later.</remarks>

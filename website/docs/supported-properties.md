@@ -71,6 +71,7 @@ specification Compose accepts.
 | [`network_mode`](https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#network_mode) | The network mode of the container, for example `host`, `none` or `service:<name>`. | Core spec |
 | [`ipc`](https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#ipc) | The IPC isolation mode, for example `shareable` or `service:<name>`. | Core spec |
 | [`pid`](https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#pid) | The PID namespace mode, for example `host` or `service:<name>`. | Core spec |
+| [`umask`](https://github.com/compose-spec/compose-spec/blob/main/schema/compose-spec.json) | The file mode creation mask of the container's processes. | 5.7.0+ |
 | [`uts`](https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#uts) | The UTS namespace mode, for example `host`. | 2.15.1+ |
 | [`userns_mode`](https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#userns_mode) | The user namespace mode, for example `host`. | Core spec |
 | [`cgroup`](https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#cgroup) | The cgroup namespace to join. | 2.16.0+ |
@@ -414,6 +415,7 @@ specification Compose accepts.
 | `link_local_ips` | Link-local IP addresses. | Core spec |
 | `mac_address` | The MAC address used when connecting to this network. | 2.24.0+ |
 | `priority` | The order in which Compose connects the service's containers to its networks. | Core spec |
+| `use_service_name_alias` | Whether the service name is registered as an alias of the service's containers on this network. | 5.7.0+ |
 
 ### Mount, long syntax (`services.<name>.volumes`)
 
@@ -435,6 +437,7 @@ specification Compose accepts.
 | :--- | :--- | :--- |
 | `create_host_path` | Whether to create a directory at the source path on the host if it does not exist. | Core spec |
 | `propagation` | The propagation mode used for the bind. | Core spec |
+| `recursive` | How the mounts nested under the source are bound. | 2.30.0+ |
 | `selinux` | The SELinux re-labelling option. | 2.3.0+ |
 
 ### Named volume mount options (`services.<name>.volumes[].volume`)

@@ -342,6 +342,15 @@ namespace DockerComposeFluent.Models
         public string? Pid { get; init; }
 
         /// <summary>
+        /// The file mode creation mask of the container's processes, as specified by <c>umask</c>. Write an octal
+        /// mask as <c>Convert.ToInt32("027", 8)</c>. An explicit <c>0</c> masks no permission bits, which differs from
+        /// leaving it unset. The compose-spec text does not describe this key yet, only its JSON schema.
+        /// <see href="https://github.com/compose-spec/compose-spec/blob/main/schema/compose-spec.json"/>
+        /// </summary>
+        /// <remarks>Requires Compose 5.7.0 or later.</remarks>
+        public int? Umask { get; init; }
+
+        /// <summary>
         /// The UTS namespace mode, for example <c>host</c>, as specified by <c>uts</c>.
         /// <see href="https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#uts"/>
         /// </summary>
