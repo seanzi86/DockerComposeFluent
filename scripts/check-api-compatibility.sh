@@ -3,7 +3,7 @@
 # validation, and reports anything that was removed or changed (adding members is always fine).
 #
 # Advisory by default: a break is reported as a warning and the script still exits 0. Pass --enforce to
-# fail instead (the intended setting from 1.0). If nuget.org cannot be reached it warns and exits 0.
+# fail instead (CI and the release workflow do). If nuget.org cannot be reached it warns and exits 0.
 #
 # Usage: scripts/check-api-compatibility.sh [--enforce] [version-being-released]
 #   version-being-released  The version about to be released, e.g. 0.4.0. The baseline is then the newest
