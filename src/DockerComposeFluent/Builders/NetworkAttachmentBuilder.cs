@@ -184,6 +184,18 @@ namespace DockerComposeFluent.Builders
         }
 
         /// <summary>
+        /// Sets whether the service name is registered as an alias of the service's containers on this network.
+        /// </summary>
+        /// <remarks>Requires Compose 5.7.0 or later.</remarks>
+        /// <param name="useServiceNameAlias"><c>false</c> to leave the service name unregistered on this network (the aliases are unaffected), <c>true</c> for the default.</param>
+        /// <returns>This builder.</returns>
+        public NetworkAttachmentBuilder WithUseServiceNameAlias(bool useServiceNameAlias)
+        {
+            _attachment = _attachment with { UseServiceNameAlias = useServiceNameAlias };
+            return this;
+        }
+
+        /// <summary>
         /// Sets an extension field on this attachment. Setting the same key again replaces its value. Compose
         /// ignores these; they exist for the file's own reuse (YAML anchors) or for tooling.
         /// <see href="https://github.com/compose-spec/compose-spec/blob/main/11-extension.md"/>

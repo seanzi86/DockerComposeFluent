@@ -1,3 +1,4 @@
+using System;
 using DockerComposeFluent.Builders;
 using DockerComposeFluent.Models;
 
@@ -37,6 +38,12 @@ namespace DockerComposeFluent.Tests.Unit.Golden.Scenarios
                 .WithService("registry-spec", service => service
                     .WithImage("example/app")
                     .WithCredentialSpec(spec => spec.WithRegistry("HKLM\\SOFTWARE\\Spec")))
+                .WithService("masked", service => service
+                    .WithImage("example/app")
+                    .WithUmask(Convert.ToInt32("027", 8)))
+                .WithService("unmasked", service => service
+                    .WithImage("example/app")
+                    .WithUmask(0))
                 .WithService("all-gpus", service => service
                     .WithImage("example/gpu")
                     .WithAllGpus())

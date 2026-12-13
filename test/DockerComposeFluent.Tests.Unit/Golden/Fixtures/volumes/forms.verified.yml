@@ -7,6 +7,7 @@ services:
       - bind:
           create_host_path: false
           propagation: "rshared"
+          recursive: "readonly"
           selinux: "z"
         source: "./conf"
         target: "/etc/app"

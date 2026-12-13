@@ -1441,6 +1441,24 @@ namespace DockerComposeFluent.Builders
         }
 
         /// <summary>
+        /// Sets: the file mode creation mask of the container's processes. An explicit <c>0</c> masks no permission bits.
+        /// <see href="https://github.com/compose-spec/compose-spec/blob/main/schema/compose-spec.json"/>
+        /// </summary>
+        /// <remarks>Requires Compose 5.7.0 or later.</remarks>
+        /// <param name="umask">The mask, for example <c>Convert.ToInt32("027", 8)</c>.</param>
+        /// <returns>This builder.</returns>
+        public ServiceBuilder WithUmask(int umask)
+        {
+            if (umask < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(umask), umask, "The umask must not be negative.");
+            }
+
+            _definition = _definition with { Umask = umask };
+            return this;
+        }
+
+        /// <summary>
         /// Sets: the UTS namespace mode, for example <c>host</c>.
         /// <see href="https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#uts"/>
         /// </summary>

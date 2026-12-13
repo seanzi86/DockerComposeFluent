@@ -13,6 +13,12 @@ namespace DockerComposeFluent.Tests.Unit.Builders
         }
 
         [Fact]
+        public void BindOptionsBuilder_WithRecursive_SetsTheMode()
+        {
+            Assert.Equal(BindRecursive.Writable, new BindOptionsBuilder().WithRecursive(BindRecursive.Writable).Build().Recursive);
+        }
+
+        [Fact]
         public void TmpfsOptionsBuilder_WithSizeInBytes_StoresDigits()
         {
             Assert.Equal("1048576", new TmpfsOptionsBuilder().WithSize(1048576L).Build().Size);

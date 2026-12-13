@@ -79,6 +79,13 @@ namespace DockerComposeFluent.Models
         public int? Priority { get; init; }
 
         /// <summary>
+        /// Whether the service name is registered as an alias of the service's containers on this network, as
+        /// specified by <c>use_service_name_alias</c>. Compose registers it unless this is <c>false</c>.
+        /// </summary>
+        /// <remarks>Requires Compose 5.7.0 or later.</remarks>
+        public bool? UseServiceNameAlias { get; init; }
+
+        /// <summary>
         /// The extension fields defined on this attachment, keyed by their <c>x-</c> name. Compose ignores
         /// these; they exist for the file's own reuse (YAML anchors) or for tooling.
         /// <see href="https://github.com/compose-spec/compose-spec/blob/main/11-extension.md"/>
@@ -107,6 +114,7 @@ namespace DockerComposeFluent.Models
                     && LinkLocalIps.Count == 0
                     && MacAddress == null
                     && Priority == null
+                    && UseServiceNameAlias == null
                     && Extensions.Count == 0;
             }
         }

@@ -112,6 +112,33 @@ namespace DockerComposeFluent.Serialisation
         }
 
         /// <summary>
+        /// Gets the spelling of a bind mount's recursive mode, or <c>null</c> when it is not set.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <returns>The compose-spec spelling, or <c>null</c>.</returns>
+        internal static string? Of(BindRecursive? value)
+        {
+            if (value == null)
+            {
+                return null;
+            }
+
+            switch (value.Value)
+            {
+                case BindRecursive.Enabled:
+                    return "enabled";
+                case BindRecursive.Disabled:
+                    return "disabled";
+                case BindRecursive.Writable:
+                    return "writable";
+                case BindRecursive.Readonly:
+                    return "readonly";
+                default:
+                    throw Unknown(value.Value);
+            }
+        }
+
+        /// <summary>
         /// Gets the spelling of a SELinux label, or <c>null</c> when it is not set.
         /// </summary>
         /// <param name="value">The value.</param>

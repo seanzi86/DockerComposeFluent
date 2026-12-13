@@ -20,6 +20,12 @@ namespace DockerComposeFluent.Models
         public BindPropagation? Propagation { get; init; }
 
         /// <summary>
+        /// How the mounts nested under the source are bound, as specified by <c>recursive</c>.
+        /// </summary>
+        /// <remarks>Requires Compose 2.30.0 or later.</remarks>
+        public BindRecursive? Recursive { get; init; }
+
+        /// <summary>
         /// The SELinux re-labelling option, as specified by <c>selinux</c>.
         /// </summary>
         /// <remarks>Requires Compose 2.3.0 or later.</remarks>

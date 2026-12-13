@@ -32,6 +32,12 @@ services:
     image: "example/app"
     credential_spec:
       registry: "HKLM\\SOFTWARE\\Spec"
+  "masked":
+    image: "example/app"
+    umask: 23
+  "unmasked":
+    image: "example/app"
+    umask: 0
   "all-gpus":
     image: "example/gpu"
     gpus: "all"
