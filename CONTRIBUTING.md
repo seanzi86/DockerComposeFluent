@@ -57,13 +57,13 @@ This library follows a few consistent conventions across the whole fluent API â€
 CI compares the public API with the latest release on nuget.org (using .NET package validation, through
 `scripts/check-api-compatibility.sh`) and reports anything removed or changed. Adding members is always fine.
 
-While the package is pre-1.0 this is **advisory**: a break appears as a warning annotation and a job summary
-on the run, but does not fail the build. Pass `--enforce` to the script in `ci.yml` and `release.yml` to make
-it fail, which is the plan for 1.0. You can run it yourself:
+This is **blocking**: `ci.yml` and `release.yml` run the script with `--enforce`, so a removed or changed
+public member fails the build, and a job summary lists what changed. Without `--enforce` the script only warns,
+which is useful for trying a change out. You can run it yourself:
 
 ```bash
-scripts/check-api-compatibility.sh            # advisory
-scripts/check-api-compatibility.sh --enforce  # exit 1 on a break
+scripts/check-api-compatibility.sh            # warns about a break
+scripts/check-api-compatibility.sh --enforce  # exit 1 on a break, as CI does
 ```
 
 If nuget.org cannot be reached, it warns and carries on rather than failing.
@@ -80,7 +80,8 @@ dotnet pack src/DockerComposeFluent/DockerComposeFluent.csproj -c Release \
 
 Commit the `CompatibilitySuppressions.xml` it writes next to the project, and say why in the PR. Once a
 release ships the change the suppression is no longer needed; the check tolerates stale ones, so tidy the
-file up when convenient. Where practical, mark a member `[Obsolete]` for one release before removing it.
+file up when convenient. After 1.0 a breaking change needs a new major version, so mark a member
+`[Obsolete]` for at least one release before removing it.
 
 ## Docker Compose releases
 
