@@ -1,0 +1,11 @@
+services:
+  "app":
+    image: "example/app"
+    models:
+      - "small"
+      - "large"
+models:
+  "small":
+    model: "ai/smollm2"
+  "large":
+    model: "ai/llama3.3"

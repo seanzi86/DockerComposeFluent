@@ -19,6 +19,7 @@ namespace DockerComposeFluent.Tests.Unit.Conventions
             "ServiceBuilder.WithSecrets",
             "ServiceBuilder.WithConfigs",
             "ServiceBuilder.WithNetworks",
+            "ServiceBuilder.WithModels",
             "ServiceBuilder.WithEnvFiles",
             "DockerComposeBuilder.WithIncludes",
         };

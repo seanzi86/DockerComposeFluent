@@ -88,7 +88,7 @@ Mistakes that span the whole file, such as a `depends_on` pointing at a service 
 
 Each property accepts the forms Compose itself accepts, chosen by the overload you call. For example `WithPort("8080:80")` writes the short syntax, `WithPort(8080, 80)` writes the long syntax, and `WithPort(port => port.WithTarget(80).WithHostIp("127.0.0.1"))` gives full control.
 
-**Not supported yet:** the newer parts of the compose-spec that Compose itself is still building out: top-level `models` and `jobs`, and a service's `models` and `provider`. They are planned for after 1.0. A service's `pre_start` steps support the seven attributes the specification documents (`command`, `image`, `user`, `privileged`, `working_dir`, `environment` and `per_replica`), not the full container specification Compose accepts.
+**Not supported yet:** top-level `jobs`, the newest part of the compose-spec, which Compose only began supporting in 5.6.0 and completed in 5.8.0. It is planned for after 1.0. A service's `pre_start` steps support the seven attributes the specification documents (`command`, `image`, `user`, `privileged`, `working_dir`, `environment` and `per_replica`), not the full container specification Compose accepts.
 
 See the [milestones](https://github.com/seanzi86/DockerComposeFluent/milestones) for what is planned.
 

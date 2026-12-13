@@ -52,6 +52,13 @@ namespace DockerComposeFluent.Serialisation
 
             emitter.WriteOptionalScalar("mac_address", value.MacAddress);
 
+            if (value.Models.Count > 0)
+            {
+                emitter.WriteOptionalValue("models", value.Models, serialiser);
+            }
+
+            emitter.WriteOptionalValue("provider", value.Provider, serialiser);
+
             if (value.Networks.Count > 0)
             {
                 emitter.WriteOptionalValue("networks", value.Networks, serialiser);

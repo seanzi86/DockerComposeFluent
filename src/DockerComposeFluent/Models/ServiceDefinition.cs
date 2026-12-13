@@ -110,6 +110,27 @@ namespace DockerComposeFluent.Models
         public HealthcheckDefinition? Healthcheck { get; init; }
 
         /// <summary>
+        /// The language models the service uses and their settings, keyed by model name, as specified by
+        /// <c>models</c>. Empty when none are set.
+        /// <see href="https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#models"/>
+        /// </summary>
+        /// <remarks>Requires Compose 2.38.0 or later.</remarks>
+        public IReadOnlyDictionary<string, ModelReference> Models
+        {
+            get { return _models; }
+            init { _models = Collections.Seal(value); }
+        }
+
+        private IReadOnlyDictionary<string, ModelReference> _models = Collections.EmptyDictionary<ModelReference>();
+
+        /// <summary>
+        /// The external component that manages this service instead of Compose, as specified by <c>provider</c>.
+        /// <see href="https://github.com/compose-spec/compose-spec/blob/main/05-services.md#provider"/>
+        /// </summary>
+        /// <remarks>Requires Compose 2.36.0 or later.</remarks>
+        public ProviderDefinition? Provider { get; init; }
+
+        /// <summary>
         /// The networks the service joins and their settings, keyed by network name, as specified by
         /// <c>networks</c>. Empty when none are set.
         /// <see href="https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#networks"/>

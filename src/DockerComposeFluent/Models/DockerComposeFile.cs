@@ -92,6 +92,19 @@ namespace DockerComposeFluent.Models
         private IReadOnlyDictionary<string, ConfigDefinition> _configs = Collections.EmptyDictionary<ConfigDefinition>();
 
         /// <summary>
+        /// The language models defined under the top-level <c>models</c> property, keyed by model name, as specified by <c>models</c>.
+        /// <see href="https://github.com/compose-spec/compose-spec/blob/main/models.md"/>
+        /// </summary>
+        /// <remarks>Requires Compose 2.38.0 or later.</remarks>
+        public IReadOnlyDictionary<string, ModelDefinition> Models
+        {
+            get { return _models; }
+            init { _models = Collections.Seal(value); }
+        }
+
+        private IReadOnlyDictionary<string, ModelDefinition> _models = Collections.EmptyDictionary<ModelDefinition>();
+
+        /// <summary>
         /// The extension fields defined at the top level of the file, keyed by their <c>x-</c> name. Compose
         /// ignores these; they exist for the file's own reuse (YAML anchors) or for tooling.
         /// <see href="https://github.com/compose-spec/compose-spec/blob/main/11-extension.md"/>

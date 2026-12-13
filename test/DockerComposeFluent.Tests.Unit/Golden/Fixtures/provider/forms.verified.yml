@@ -1,0 +1,18 @@
+services:
+  "database":
+    provider:
+      options:
+        type: "mysql"
+        foo: "bar"
+        zones:
+          - "a"
+          - "b"
+      type: "awesomecloud"
+      x-owner: data-team
+  "cache":
+    provider:
+      type: "awesomecloud"
+  "app":
+    depends_on:
+      - "database"
+    image: "example/app"

@@ -14,6 +14,7 @@ namespace DockerComposeFluent.Builders
         private readonly Dictionary<string, ServiceDefinition> _services = new Dictionary<string, ServiceDefinition>();
         private readonly Dictionary<string, NetworkDefinition> _networks = new Dictionary<string, NetworkDefinition>();
         private readonly Dictionary<string, VolumeDefinition> _volumes = new Dictionary<string, VolumeDefinition>();
+        private readonly Dictionary<string, ModelDefinition> _models = new Dictionary<string, ModelDefinition>();
         private readonly Dictionary<string, SecretDefinition> _secrets = new Dictionary<string, SecretDefinition>();
         private readonly Dictionary<string, ConfigDefinition> _configs = new Dictionary<string, ConfigDefinition>();
         private readonly List<IncludeDefinition> _includes = new List<IncludeDefinition>();
@@ -213,6 +214,54 @@ namespace DockerComposeFluent.Builders
         }
 
         /// <summary>
+        /// Adds a language model from an existing definition.
+        /// <see href="https://github.com/compose-spec/compose-spec/blob/main/models.md"/>
+        /// </summary>
+        /// <remarks>Requires Compose 2.38.0 or later.</remarks>
+        /// <param name="name">The model name, which services refer to.</param>
+        /// <param name="model">The model definition.</param>
+        /// <returns>This builder.</returns>
+        public DockerComposeBuilder WithModel(string name, ModelDefinition model)
+        {
+            Guard.NotNullOrWhiteSpace(name, nameof(name));
+            Guard.NotNull(model, nameof(model));
+
+            _models[name] = model;
+            return this;
+        }
+
+        /// <summary>
+        /// Adds a language model to run, by its reference, for example <c>ai/smollm2</c>.
+        /// <see href="https://github.com/compose-spec/compose-spec/blob/main/models.md"/>
+        /// </summary>
+        /// <remarks>Requires Compose 2.38.0 or later.</remarks>
+        /// <param name="name">The model name, which services refer to.</param>
+        /// <param name="model">The language model to run.</param>
+        /// <returns>This builder.</returns>
+        public DockerComposeBuilder WithModel(string name, string model)
+        {
+            return WithModel(name, configure => configure.WithModel(model));
+        }
+
+        /// <summary>
+        /// Adds a language model configured through a <see cref="ModelBuilder"/>.
+        /// <see href="https://github.com/compose-spec/compose-spec/blob/main/models.md"/>
+        /// </summary>
+        /// <remarks>Requires Compose 2.38.0 or later.</remarks>
+        /// <param name="name">The model name, which services refer to.</param>
+        /// <param name="configure">Configures the model.</param>
+        /// <returns>This builder.</returns>
+        public DockerComposeBuilder WithModel(string name, Action<ModelBuilder> configure)
+        {
+            Guard.NotNullOrWhiteSpace(name, nameof(name));
+            Guard.NotNull(configure, nameof(configure));
+
+            ModelBuilder builder = new ModelBuilder();
+            configure(builder);
+            return WithModel(name, builder.Build());
+        }
+
+        /// <summary>
         /// Adds a secret from an existing definition.
         /// <see href="https://github.com/compose-spec/compose-spec/blob/main/09-secrets.md"/>
         /// </summary>
@@ -291,6 +340,7 @@ namespace DockerComposeFluent.Builders
                 Services = new Dictionary<string, ServiceDefinition>(_services),
                 Networks = new Dictionary<string, NetworkDefinition>(_networks),
                 Volumes = new Dictionary<string, VolumeDefinition>(_volumes),
+                Models = new Dictionary<string, ModelDefinition>(_models),
                 Secrets = new Dictionary<string, SecretDefinition>(_secrets),
                 Configs = new Dictionary<string, ConfigDefinition>(_configs),
                 Extensions = _extensions
