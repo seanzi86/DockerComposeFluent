@@ -63,6 +63,9 @@ const sections = [
   { type: "SecretDefinition", title: "Secrets, top level", path: "`secrets.<name>`" },
   { type: "ConfigReference", title: "Service config reference, long syntax", path: "`services.<name>.configs`" },
   { type: "ConfigDefinition", title: "Configs, top level", path: "`configs.<name>`" },
+  { type: "ModelReference", title: "Service model reference", path: "`services.<name>.models.<name>`" },
+  { type: "ModelDefinition", title: "Models, top level", path: "`models.<name>`" },
+  { type: "ProviderDefinition", title: "Service provider", path: "`services.<name>.provider`" },
 ];
 
 function collapseWhitespace(text) {

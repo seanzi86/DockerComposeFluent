@@ -8,11 +8,10 @@ Every property below has a `WithX` builder method that produces it; see the [API
 for the exact overloads. "Since Compose" is the minimum Docker Compose version the property needs, taken from
 the library's own `<remarks>` on that property; "Core spec" means there's no extra requirement.
 
-**Not supported yet:** top-level `models` and `jobs`, and a service's `models` and `provider`. These are the newer
-parts of the specification that Compose is still building out (Compose 5.6.0 added only partial `jobs` support),
-so they are planned for after 1.0. A `pre_start` step supports the seven attributes the specification documents
-(`command`, `image`, `user`, `privileged`, `working_dir`, `environment` and `per_replica`), not the full container
-specification Compose accepts.
+**Not supported yet:** top-level `jobs`. It is the newest part of the specification, which Compose only began
+supporting in 5.6.0 and completed in 5.8.0, so it is planned for after 1.0. A `pre_start` step supports the seven
+attributes the specification documents (`command`, `image`, `user`, `privileged`, `working_dir`, `environment` and
+`per_replica`), not the full container specification Compose accepts.
 
 <!-- supported-properties:begin -->
 
@@ -40,6 +39,8 @@ specification Compose accepts.
 | [`labels`](https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#labels) | The labels attached to the service. | Core spec |
 | [`label_file`](https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#label_file) | The files to load labels from. | 2.32.0+ |
 | [`healthcheck`](https://github.com/compose-spec/compose-spec/blob/main/workload_spec.md#healthcheck) | The check that decides whether the service's containers are healthy. | Core spec |
+| [`models`](https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#models) | The language models the service uses and their settings, keyed by model name. | 2.38.0+ |
+| [`provider`](https://github.com/compose-spec/compose-spec/blob/main/05-services.md#provider) | The external component that manages this service instead of Compose. | 2.36.0+ |
 | [`networks`](https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#networks) | The networks the service joins and their settings, keyed by network name. | Core spec |
 | [`platform`](https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#platform) | The target platform to run the container on. | Core spec |
 | [`ports`](https://github.com/compose-spec/compose-spec/blob/main/workload_spec.md#ports) | The ports to expose. | Core spec |
@@ -546,6 +547,29 @@ specification Compose accepts.
 | [`name`](https://github.com/compose-spec/compose-spec/blob/main/08-configs.md) | The actual name of the config object to look up, overriding the default name generated from the project name and the key this config is defined under. | Core spec |
 | [`labels`](https://github.com/compose-spec/compose-spec/blob/main/08-configs.md) | The labels attached to the config. | Core spec |
 | [`template_driver`](https://github.com/compose-spec/compose-spec/blob/main/08-configs.md) | The driver used to template the config's value. | Core spec |
+
+### Service model reference (`services.<name>.models.<name>`)
+
+| Property | Description | Since Compose |
+| :--- | :--- | :--- |
+| `endpoint_var` | The environment variable set to the model's endpoint. | 2.38.0+ |
+| `model_var` | The environment variable set to the model's name. | 2.38.1+ |
+
+### Models, top level (`models.<name>`)
+
+| Property | Description | Since Compose |
+| :--- | :--- | :--- |
+| `name` | A custom name for this model. | 2.38.0+ |
+| `model` | The language model to run, for example `ai/smollm2`. | 2.38.0+ |
+| `context_size` | The context window size of the model. | 2.38.0+ |
+| `runtime_flags` | Raw flags passed to the inference engine. | 2.38.0+ |
+
+### Service provider (`services.<name>.provider`)
+
+| Property | Description | Since Compose |
+| :--- | :--- | :--- |
+| `type` | The external component Compose uses to set up and tear down the service. | 2.36.0+ |
+| `options` | Provider-specific options, each with one or more values. | 2.36.0+ |
 
 <!-- supported-properties:end -->
 

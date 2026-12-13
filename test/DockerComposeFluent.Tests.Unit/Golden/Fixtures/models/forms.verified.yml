@@ -1,0 +1,23 @@
+services:
+  "plain":
+    image: "example/app"
+    models:
+      - "small"
+  "configured":
+    image: "example/app"
+    models:
+      "small": {}
+      "large":
+        endpoint_var: "LLM_URL"
+        model_var: "LLM_MODEL"
+models:
+  "small":
+    model: "ai/smollm2"
+  "large":
+    context_size: 4096
+    model: "ai/llama3.3"
+    name: "big-model"
+    runtime_flags:
+      - "--verbose"
+      - "--no-prefill-assistant"
+    x-note: shared

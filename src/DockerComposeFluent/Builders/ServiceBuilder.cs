@@ -934,6 +934,116 @@ namespace DockerComposeFluent.Builders
         }
 
         /// <summary>
+        /// Gives the service a language model with no settings. When no model has settings, the models are written
+        /// to YAML as a plain list of names. Using the same model again replaces it.
+        /// <see href="https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#models"/>
+        /// </summary>
+        /// <remarks>Requires Compose 2.38.0 or later.</remarks>
+        /// <param name="name">The name of a model defined at the top level.</param>
+        /// <returns>This builder.</returns>
+        public ServiceBuilder WithModel(string name)
+        {
+            return AddModel(name, new ModelReference());
+        }
+
+        /// <summary>
+        /// Gives the service a language model with existing settings. Any model with settings makes the models be
+        /// written to YAML as a mapping. Using the same model again replaces it.
+        /// <see href="https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#models"/>
+        /// </summary>
+        /// <remarks>Requires Compose 2.38.0 or later.</remarks>
+        /// <param name="name">The name of a model defined at the top level.</param>
+        /// <param name="reference">The settings for this model.</param>
+        /// <returns>This builder.</returns>
+        public ServiceBuilder WithModel(string name, ModelReference reference)
+        {
+            Guard.NotNull(reference, nameof(reference));
+
+            return AddModel(name, reference);
+        }
+
+        /// <summary>
+        /// Gives the service a language model with settings configured through a
+        /// <see cref="ModelReferenceBuilder"/>. Using the same model again replaces it.
+        /// <see href="https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#models"/>
+        /// </summary>
+        /// <remarks>Requires Compose 2.38.0 or later.</remarks>
+        /// <param name="name">The name of a model defined at the top level.</param>
+        /// <param name="configure">Configures the settings for this model.</param>
+        /// <returns>This builder.</returns>
+        public ServiceBuilder WithModel(string name, Action<ModelReferenceBuilder> configure)
+        {
+            Guard.NotNullOrWhiteSpace(name, nameof(name));
+            Guard.NotNull(configure, nameof(configure));
+
+            ModelReferenceBuilder builder = new ModelReferenceBuilder();
+            configure(builder);
+            return AddModel(name, builder.Build());
+        }
+
+        /// <summary>
+        /// Gives the service several language models with no settings.
+        /// <see href="https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#models"/>
+        /// </summary>
+        /// <remarks>Requires Compose 2.38.0 or later.</remarks>
+        /// <param name="names">The names of models defined at the top level.</param>
+        /// <returns>This builder.</returns>
+        public ServiceBuilder WithModels(IEnumerable<string> names)
+        {
+            Guard.NotNull(names, nameof(names));
+
+            foreach (string name in names)
+            {
+                WithModel(name);
+            }
+
+            return this;
+        }
+
+        /// <summary>
+        /// Hands the service's lifecycle to an external provider instead of Compose managing a container.
+        /// <see href="https://github.com/compose-spec/compose-spec/blob/main/05-services.md#provider"/>
+        /// </summary>
+        /// <remarks>Requires Compose 2.36.0 or later.</remarks>
+        /// <param name="type">The provider type, for example <c>awesomecloud</c>.</param>
+        /// <returns>This builder.</returns>
+        public ServiceBuilder WithProvider(string type)
+        {
+            return WithProvider(provider => provider.WithType(type));
+        }
+
+        /// <summary>
+        /// Hands the service's lifecycle to an external provider from an existing definition.
+        /// <see href="https://github.com/compose-spec/compose-spec/blob/main/05-services.md#provider"/>
+        /// </summary>
+        /// <remarks>Requires Compose 2.36.0 or later.</remarks>
+        /// <param name="provider">The provider definition.</param>
+        /// <returns>This builder.</returns>
+        public ServiceBuilder WithProvider(ProviderDefinition provider)
+        {
+            Guard.NotNull(provider, nameof(provider));
+
+            _definition = _definition with { Provider = provider };
+            return this;
+        }
+
+        /// <summary>
+        /// Hands the service's lifecycle to an external provider configured through a <see cref="ProviderBuilder"/>.
+        /// <see href="https://github.com/compose-spec/compose-spec/blob/main/05-services.md#provider"/>
+        /// </summary>
+        /// <remarks>Requires Compose 2.36.0 or later.</remarks>
+        /// <param name="configure">Configures the provider.</param>
+        /// <returns>This builder.</returns>
+        public ServiceBuilder WithProvider(Action<ProviderBuilder> configure)
+        {
+            Guard.NotNull(configure, nameof(configure));
+
+            ProviderBuilder builder = new ProviderBuilder();
+            configure(builder);
+            return WithProvider(builder.Build());
+        }
+
+        /// <summary>
         /// Attaches the service to a network with no settings. When no attached network has settings, the
         /// networks are written to YAML as a plain list of names. Attaching the same network again replaces it.
         /// <see href="https://github.com/compose-spec/compose-spec/blob/main/container_spec.md#networks"/>
@@ -2750,6 +2860,14 @@ namespace DockerComposeFluent.Builders
             Guard.NotNullOrWhiteSpace(service, nameof(service));
 
             _definition = _definition with { DependsOn = Collections.With(_definition.DependsOn, service, dependency) };
+            return this;
+        }
+
+        private ServiceBuilder AddModel(string name, ModelReference reference)
+        {
+            Guard.NotNullOrWhiteSpace(name, nameof(name));
+
+            _definition = _definition with { Models = Collections.With(_definition.Models, name, reference) };
             return this;
         }
 
